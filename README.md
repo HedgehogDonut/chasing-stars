@@ -19,7 +19,7 @@
 
 ## GitHub Pages 发布
 
-本仓库的来源为 Settings → Pages → Build and deployment → Deploy from a branch → main → /docs。保存一次即可。网址中的 chasing-stars 来自仓库名。若更换域名，请同时修改 docs/index.html 的 canonical、og:url 和 og:image。
+本仓库使用 Settings → Pages → Build and deployment → GitHub Actions。推送到 main 的网站更新会触发 .github/workflows/pages.yml，只发布 docs 目录。也可在 Actions → Publish Chasing Stars → Run workflow 手动发布。网址中的 chasing-stars 来自仓库名。若更换域名，请同时修改 docs/index.html 的 canonical、og:url 和 og:image。
 
 每次开始前先同步远端。修改后预览，然后选择需要提交的文件。
 
