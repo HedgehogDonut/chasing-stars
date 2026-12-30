@@ -1,0 +1,10 @@
+/index.html
+*.local.*
+chasing-stars-*.json
+*.env
+.env*
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db

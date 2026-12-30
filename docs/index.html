@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>追星指南 · Chasing Stars</title>
+
+
+<meta name="description" content="追星指南 · Plan a meteor shower night with local radiant times, moonlight, hourly clouds and a Central Texas dark-sky map.">
+<meta name="theme-color" content="#050911">
+<link rel="canonical" href="https://hedgehogdonut.github.io/chasing-stars/">
+<link rel="icon" type="image/svg+xml" href="./assets/star.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/star-32.png">
+<link rel="apple-touch-icon" href="./assets/star-180.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta property="og:title" content="追星指南 · Chasing Stars">
+<meta property="og:description" content="今晚去哪儿看流星？对比逐时云量、月光、辐射点和得州暗空地图。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hedgehogdonut.github.io/chasing-stars/">
+<meta property="og:image" content="https://hedgehogdonut.github.io/chasing-stars/assets/sky.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./assets/leaflet.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body><div class="hero"><header><div class="logo pair"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M32 14A14 14 0 1 1 20 6M3 31L26 11M10 32l14-14"/><path fill="currentColor" d="M29 2l1.8 6L37 10l-6.2 1.5L29 18l-1.6-6.5L21 10l6.4-2z"/></svg><b id="brand">追星指南</b>Chasing Stars</div><nav><button id="place"></button><label class="pair" id="dateBox"><span id="dateLabel"></span><input type="date" id="date" aria-label="观测夜 / Observing night"></label><button id="lang"></button></nav></header>
+<div class="scene"><div id="moon"></div><div id="intro"></div><label class="event"><div id="title"></div><select id="pick" aria-label="流星雨 / Meteor shower"></select></label><div id="desc"></div><div class="metrics" id="metrics"></div></div></div>
+<main><article><div class="row"><h2 id="weatherTitle"></h2><div class="pair"><span class="time" id="hour"></span><div><button id="refresh"></button><small id="updated"></small></div></div></div><div id="legend" class="legend"></div><canvas class="chart" id="chart"></canvas><div id="peakNote"></div><section id="rates"><div class="row"><small id="rateLabel"></small><b id="rateValue"></b></div>
+<div id="buckets"></div>
+<label class="pair"><small id="lmTitle"></small><select id="lm"><option>4</option><option>4.5</option><option selected>5</option><option>5.5</option><option>6</option><option>6.5</option></select></label>
+<details><summary id="rateInfo"></summary><p id="rateDesc"></p></details></section><div class="stats" id="stats"></div><div id="advice"></div><div id="rise"></div><div class="note" id="status" aria-live="polite"></div></article>
+<article><div class="row"><h2 id="skyTitle"></h2><div class="switch"><button id="earth"></button><button id="polar"></button></div></div><canvas id="sky"></canvas><div class="skyInfo" id="skyInfo"></div><input type="range" min="0" max="12" step="0.01" id="slider" aria-label="当地时间 / Local time"><small class="row" id="axis"></small><div class="row" id="skyBar"><small id="skyState"></small><button id="motion"></button><button id="skyAction"></button></div><div id="skyHelp" class="note"></div></article>
+<article class="full" id="rental">
+<div class="row"><h2 id="regionTitle"></h2><button class="outline" id="homeFit"></button><button class="outline" id="fit"></button></div>
+<div class="row" id="tools"><label><input type="checkbox" checked id="lights"><span id="lightLabel"></span></label><label><input type="checkbox" checked id="clouds"><span id="cloudLabel"></span></label><label><input type="checkbox" checked id="areas"><span id="zoneLabel"></span></label></div>
+<div class="row" id="baseOptions"><div class="switch"><button id="roads"></button><button id="photo"></button></div><select id="stratum" aria-label="云层 / Cloud layer"></select></div><small id="netMsg"></small>
+<div id="regionalTime" class="row"></div>
+<input type="range" id="mapSlider" aria-label="地图时间 / Map time" min="0" max="12"><small id="regionAxis" class="row"></small>
+<div id="comparison"><div class="mapColumn"><div id="regionMap"></div><div id="key"></div></div><div id="regionList"></div></div>
+<div id="compareHomes">
+<div class="row"><h2 id="homeTitle"></h2><label class="pair"><span id="partyLabel"></span><select id="party"><option >1</option><option >2</option><option >3</option><option >4</option><option >5</option><option >6</option><option >7</option><option selected>8</option><option >9</option><option >10</option><option >11</option><option >12</option><option >13</option><option >14</option><option >15</option><option >16</option></select></label><button id="download" class="outline"></button></div>
+<form id="addHome"><input id="listingUrl" type="url" placeholder="https://www.airbnb.com/rooms/…" aria-label="Airbnb URL" required><button class="outline" id="addBtn"></button></form>
+<small id="homeMessage" role="status"></small><div id="cards"></div><p id="homeNote" class="note"></p></div>
+<p id="regionNote" class="note"></p><div id="sources"></div></article>
+<article class="full guide" id="guide"></article>
+<article class="full" id="maps"><div class="row"><h2 id="windTitle"></h2><a target="_blank" id="windLink">Windy ↗</a></div><p class="note" id="windNote"></p><small id="windTime"></small><iframe loading="lazy" title="Windy" id="wind"></iframe><p id="limit" class="note"></p></article>
+</main><footer id="footer"></footer>
+<dialog id="houseDialog"><form id="houseEdit"><div class="row"><h2 id="editTitle"></h2><button id="dismiss" type="button">✕</button></div><div id="fields"></div><button id="saveHouse" class="outline"></button></form></dialog><dialog id="modal"><div class="row"><h2 id="where"></h2><button id="closeBtn" aria-label="关闭 / Close">✕</button></div><form id="search"><input id="query" required maxlength="90" aria-label="城市或经纬度 / City or coordinates"><button class="outline" id="go"></button></form><p id="hint"></p><div id="results"></div></dialog>
+
+<!-- local-data -->
+<script src="./assets/leaflet.js"></script>
+<script src="./assets/astronomy.js"></script>
+<script src="./assets/geography.js"></script>
+<script src="./app.js"></script>
+</body></html>
+
